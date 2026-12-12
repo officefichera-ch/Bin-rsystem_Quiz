@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080e18">
+<meta name="description" content="Bitwerk – spielerisch Binär-, Dezimal- und Hexadezimalzahlen verstehen.">
+<title>Bitwerk — Zahlen verstehen</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shell">
+<header class="topbar">
+<a class="brand" href="#">
+<div class="mark">01</div>
+<div>
+<div class="brandname">bit<span>werk</span>
+</div>
+<div class="byline">DIGITALE ZAHLENSYSTEME LERNEN</div>
+</div>
+</a>
+<div class="topright">
+<div class="streak">✦ <b id="streak">0</b> Tage am Stück</div>
+<div class="avatar">✦</div>
+</div>
+</header>
+<main>
+<section class="hero">
+<div>
+<div class="eyebrow">Dein Lernbereich <span style="color:#637181">/ 01</span>
+</div>
+<h1>Zahlen verstehen.<br>Systeme meistern.</h1>
+<p>Entdecke Binär-, Dezimal- und Hexadezimalzahlen. Übe Umrechnungen und Rechenoperationen in deinem eigenen Tempo.</p>
+</div>
+<div class="date" id="today">
+</div>
+</section>
+<section class="stats">
+<article class="stat">
+<div class="stat-head">Gesamtpunkte <span class="stat-icon">↗</span>
+</div>
+<div class="stat-value" id="totalPoints">0 <small>XP</small>
+</div>
+</article>
+<article class="stat">
+<div class="stat-head">Richtige Antworten <span class="stat-icon">◎</span>
+</div>
+<div class="stat-value" id="accuracy">— <small>%</small>
+</div>
+</article>
+<article class="stat">
+<div class="stat-head">Abgeschlossene Quizze <span class="stat-icon">▤</span>
+</div>
+<div class="stat-value" id="quizzes">0</div>
+</article>
+<article class="stat">
+<div class="stat-head">Beantwortete Fragen <span class="stat-icon">⌘</span>
+</div>
+<div class="stat-value" id="learned">0</div>
+</article>
+</section>
+<div class="layout">
+<section class="card">
+<nav class="tabs">
+<button class="tab active" data-view="convert">Umrechner</button>
+<button class="tab" data-view="practice">Rechner</button>
+</nav>
+<div id="convertView" class="view">
+<h2 class="section-title">Zahlensystem umrechnen</h2>
+<p class="section-desc">Gib eine Zahl ein und sieh sofort, wie sie in den anderen Systemen aussieht.</p>
+<label class="field-label" for="number">Deine Zahl</label>
+<div class="input-row">
+<input class="text-input" id="number" value="42" autocomplete="off" spellcheck="false" aria-label="Zahl zum Umrechnen">
+<select class="select-input" id="base">
+<option value="10">Dezimal (10)</option>
+<option value="2">Binär (2)</option>
+<option value="16">Hexadezimal (16)</option>
+</select>
+</div>
+<div class="convert-arrow">↓ &nbsp; wird zu</div>
+<div class="result">
+<span>BINÄR</span>
+<strong id="binary">101010</strong>
+</div>
+<div class="result">
+<span>DEZIMAL</span>
+<strong id="decimal">42</strong>
+</div>
+<div class="result">
+<span>HEXA</span>
+<strong id="hex">2A</strong>
+</div>
+<div class="base-chips">
+<div class="chip">BIN <strong>0–1</strong>
+</div>
+<div class="chip">DEZ <strong>0–9</strong>
+</div>
+<div class="chip">HEX <strong>0–9, A–F</strong>
+</div>
+</div>
+<p class="hint">Tipp: Im Hexadezimalsystem steht A für 10, B für 11 … und F für 15.</p>
+</div>
+<div id="practiceView" class="view hidden">
+<h2 class="section-title">Zahlenrechner</h2>
+<p class="section-desc">Rechne mit Zahlen aus unterschiedlichen Systemen. Das Ergebnis erscheint in allen drei Formaten.</p>
+<div class="calc-row">
+<div>
+<label class="field-label" for="leftNum">Erste Zahl</label>
+<input class="text-input" id="leftNum" value="1010" autocomplete="off" spellcheck="false">
+<select class="select-input" id="leftBase" style="margin-top:7px">
+<option value="2">Binär (2)</option>
+<option value="10">Dezimal (10)</option>
+<option value="16">Hexadezimal (16)</option>
+</select>
+</div>
+<select id="operator" class="operator" aria-label="Rechenzeichen">
+<option value="+">+</option>
+<option value="-">−</option>
+<option value="*">×</option>
+<option value="/">÷</option>
+</select>
+<div>
+<label class="field-label" for="rightNum">Zweite Zahl</label>
+<input class="text-input" id="rightNum" value="10" autocomplete="off" spellcheck="false">
+<select class="select-input" id="rightBase" style="margin-top:7px">
+<option value="2">Binär (2)</option>
+<option value="10">Dezimal (10)</option>
+<option value="16">Hexadezimal (16)</option>
+</select>
+</div>
+</div>
+<div class="divider">
+</div>
+<label class="field-label">Ergebnis</label>
+<div class="result">
+<span>BINÄR</span>
+<strong id="rBinary">1100</strong>
+</div>
+<div class="result">
+<span>DEZIMAL</span>
+<strong id="rDecimal">12</strong>
+</div>
+<div class="result">
+<span>HEXA</span>
+<strong id="rHex">C</strong>
+</div>
+<p class="hint" id="calcHint">Jede Zahl wird zuerst in ihren Wert umgewandelt und dann verrechnet.</p>
+</div>
+</section>
+<aside class="rightcol">
+<section class="card progress-card">
+<div class="card-heading">
+<h2>Dein Lernverlauf</h2>
+<small>LETZTE 7 TAGE</small>
+</div>
+<div class="chart" id="chart">
+</div>
+<div class="progress-legend">
+<span>Diese Woche</span>
+<b id="weekCount">0 Fragen</b>
+</div>
+</section>
+<section class="card quiz-card">
+<div class="eyebrow">Wissen testen · 01</div>
+<h2>Bereit für ein Quiz?</h2>
+<p>25 abwechslungsreiche Fragen zu Umrechnung, Addition, Subtraktion und mehr.</p>
+<button class="primary" id="startQuiz">Quiz starten&nbsp; →</button>
+</section>
+<section class="card reminder-card">
+<div class="card-heading">
+<h2>Lern-Erinnerung</h2>
+<small>OPTIONAL</small>
+</div>
+<p class="section-desc">Wähle eine Uhrzeit für eine tägliche Erinnerung. Erlaubnis für Mitteilungen ist nötig.</p>
+<div class="reminder-form">
+<input type="time" id="reminderTime" aria-label="Uhrzeit der Erinnerung">
+<button id="setReminder" aria-label="Erinnerung aktivieren">↗</button>
+</div>
+<div class="reminder-status" id="reminderStatus">Erinnerungen funktionieren, solange diese Seite geöffnet ist.</div>
+</section>
+</aside>
+</div>
+</main>
+<footer class="footer">
+<span>Bitwerk · Kleine Schritte, klare Bits.</span>
+<span>Dein Fortschritt wird auf diesem Gerät gespeichert.</span>
+</footer>
+</div>
+<div class="overlay hidden" id="quizOverlay" role="dialog" aria-modal="true" aria-label="Quiz">
+<section class="quiz-modal" id="quizModal">
+</section>
+</div>
+<div class="toast" id="toast">
+</div>
+<script src="app.js" defer>
+</script>
+</body>
+</html>
