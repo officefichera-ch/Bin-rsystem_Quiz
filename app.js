@@ -156,10 +156,10 @@ function drawProgress() {
 
   $("#chart").innerHTML = days.map(({ key, label }, index) => {
     const count = progress.days[key] || 0;
-    const height = Math.max(5, (count / highestCount) * 58);
+    const height = Math.max(5, (count / highestCount) * 62);
     const todayClass = index === 6 ? "today" : "";
     return `<div class="bar-col">
-      <div class="bar ${todayClass}" style="height:${height}px" title="${count} Fragen"></div>
+      <div class="bar ${todayClass}" style="height:${height}px;animation-delay:${index * 55}ms" title="${count} Fragen"></div>
       <span>${label}</span>
     </div>`;
   }).join("");
@@ -248,7 +248,7 @@ function renderQuestion() {
   const questionNumber = questionIndex + 1;
   const options = question.options.map((option, index) => `
     <button class="answer" data-answer="${index}">
-      ${String.fromCharCode(65 + index)} &nbsp; ${option}
+      <span class="answer-key">${String.fromCharCode(65 + index)}</span> ${option}
     </button>`).join("");
 
   $("#quizModal").innerHTML = `
@@ -263,7 +263,7 @@ function renderQuestion() {
     <div class="answers">${options}</div>
     <div class="feedback" id="feedback"></div>
     <div class="modal-actions">
-      <span style="font:11px monospace;color:var(--muted)">+10 XP pro richtiger Antwort</span>
+      <span style="font:10px monospace;color:var(--muted)">+10 XP pro richtiger Antwort</span>
       <button class="primary next-btn hidden" id="nextQuestion">
         ${questionNumber === 25 ? "Ergebnis" : "Weiter"} →
       </button>
